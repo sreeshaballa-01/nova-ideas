@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Ideas LLC | Technology Solutions in Dubai</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#fff;--deep:#fff;--line:#d9e4f5;--text:#34425f;--mute:#5a6884;--teal:#2f7de1;--gold:#e9a23b;--paper:#f3f8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Sora,system-ui,sans-serif;font-weight:300;line-height:1.65;background:var(--ink);color:var(--text)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:500;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,6.5vw,5rem);max-width:14ch}
+h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:16px}
+.wrap{max-width:1140px;margin:auto;padding:0 22px}
+section{padding:90px 0}
+p.lead{color:var(--mute);max-width:62ch}
+nav{position:sticky;top:0;z-index:9;background:#fffffff2;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand img{height:36px}
+.menu{display:flex;gap:20px;font-size:.88rem;flex-wrap:wrap;padding:6px 0}
+.btn{display:inline-block;border:1px solid var(--teal);background:var(--teal);color:var(--ink);font:500 .95rem Sora,sans-serif;padding:13px 24px;border-radius:40px;cursor:pointer}
+.ghost{background:none;color:var(--text)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%}
+.hero p{margin:22px 0 30px;font-size:1.1rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.light{background:var(--paper)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}
+.switch{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}
+.switch .tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{flex:1;padding:10px;border-radius:30px;border:1px solid var(--line);background:none;color:var(--text);font-family:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.switch li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:50px;counter-reset:s}
+.steps div{border-top:3px solid var(--teal);padding-top:14px;counter-increment:s}
+.steps h3:before{content:counter(s) ". "}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin-top:40px}
+.flip{perspective:1000px;height:260px;border:0;background:none;color:var(--text);font-family:inherit;text-align:left;cursor:pointer}
+.flip>span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.flip.on>span{transform:rotateY(180deg)}
+@media(hover:hover){.flip:hover>span{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);background:radial-gradient(circle at 85% 12%,color-mix(in srgb,var(--c) 22%,#fff),transparent 60%),var(--deep)}
+.face svg{position:absolute;top:24px;left:24px;width:54px;height:54px;fill:none;stroke:var(--text);stroke-width:1.5}
+.face b{font-size:1.3rem;font-weight:500}
+.back{transform:rotateY(180deg);background:#eef5ff;justify-content:center}
+.mile{background:linear-gradient(120deg,#d8f5f0,#fdf0d5)}
+.big{font-size:clamp(5rem,17vw,12rem);font-weight:700;line-height:1;letter-spacing:-.05em}
+.mile img,.photo{max-width:100%;border-radius:20px}
+.jubilee{background:#fff;border-radius:24px;padding:30px;text-align:center;border:1px solid var(--line)}
+.jubilee img{max-width:100%;max-height:220px}
+form{display:grid;gap:12px}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #c5cde0;font:inherit;background:#fff;color:var(--text)}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.person{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;background:#e8f1ff;display:block}
+.face .pic{position:absolute;top:0;left:0;width:100%;height:65%;object-fit:cover;border-radius:22px 22px 0 0}
+.flip{height:320px}
+.hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px;align-items:center;padding-top:40px;padding-bottom:40px}
+h1{font-size:clamp(2.3rem,5vw,4rem)}
+.hero .person{aspect-ratio:16/9}
+.flip{height:380px}
+.back{font-size:.84rem;overflow:auto}
+.cards{align-items:start;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{position:relative;overflow:hidden;background:#138F89;color:#fff;border-radius:18px;box-shadow:0 18px 40px #138F8940;text-align:left}
+.card .top{position:relative;min-height:380px;padding:24px 22px 70px}
+.card h3{font-size:1.6rem;font-weight:700;max-width:13ch;margin-bottom:16px}
+.card p{position:relative;z-index:1;font-size:.92rem;font-weight:400}
+.card .art{position:absolute;right:-30px;bottom:20px;width:82%;fill:none;stroke:url(#gl);stroke-width:26;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(-8px 14px 12px #04403d66);transition:transform .6s}
+.tag{position:absolute;left:22px;bottom:22px;background:#fff;color:#0d6a66;border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:500}
+.go{position:absolute;right:20px;bottom:18px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#0d6a66;font-size:1.2rem;cursor:pointer;transition:transform .3s}
+.more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s,visibility .45s}
+.more>div{overflow:hidden}
+.more p{padding:18px 22px 24px;border-top:1px solid #ffffff55}
+.card.on .more{grid-template-rows:1fr;visibility:visible}
+.card.on .go{transform:rotate(90deg)}
+.card.on .art{transform:translateY(-8px) rotate(8deg)}
+@media(hover:hover){.card:hover .more{grid-template-rows:1fr;visibility:visible}.card:hover .go{transform:rotate(90deg)}.card:hover .art{transform:translateY(-8px) rotate(8deg)}}
+.verticals{display:flex;gap:14px;border:0;background:none;margin-top:36px}
+.vc{flex:1;min-width:0;position:relative;overflow:hidden;display:flex;gap:18px;height:360px;padding:22px 16px;border-radius:26px;background:#d5efec;color:#1f3b40;transition:flex .6s,background .4s}
+.vc:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#ffffff70;left:-30px;bottom:-30px}
+.vc .txt{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.vc h3{font-size:1rem;margin-bottom:12px;overflow-wrap:anywhere}
+.vc p{display:none;font-size:.86rem;color:#4d656b}
+.vc button{margin-top:auto;display:flex;align-items:center;gap:10px;border:0;background:none;font:500 .82rem Sora,sans-serif;color:inherit;cursor:pointer}
+.vc button i{font-style:normal;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.vc .pic{display:none;position:relative;flex:1;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#138F89,#0a615d)}
+.pic svg,.pic img{position:absolute;inset:0;width:100%;height:100%}
+.pic svg{padding:22%;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.pic img{object-fit:cover}
+.vc.on{flex:3.2;background:#eef3f3;padding:24px}
+.vc.on h3{font-size:1.4rem}
+.vc.on p,.vc.on .pic{display:block}
+.vc.on button i{background:#138F89;color:#fff}
+@media(max-width:900px){.verticals{flex-direction:column}.vc,.vc.on{flex:none;height:auto;min-height:130px}.vc.on{flex-direction:column}.vc.on .pic{flex:none;height:200px}.vc button{margin-top:14px}}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start;margin-top:24px}
+.flow li{margin-top:calc(var(--i)*55px)}
+.flow svg{width:100%;max-width:260px;fill:#111;font-family:Sora,sans-serif}
+.flow h4{margin:14px 0 6px;text-transform:uppercase;font-size:.9rem}
+.flow p{font-size:.86rem;color:#5a6884}
+@media(max-width:800px){.flow{grid-template-columns:1fr}.flow li{margin:0}}
+.vc p{font-size:.9rem}
+.card .top{min-height:360px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="200"><stop offset="0" stop-color="#6fd0c9"/><stop offset=".5" stop-color="#0f7a75"/><stop offset="1" stop-color="#0a615d"/></linearGradient></svg>
+
+<nav><div class="wrap">
+<a class="brand" href="#top"><img src="https://smartsoft.in/templates/NOVAIDEAS/assets/images/logo-mark.png" alt="" onerror="this.remove()">Nova Ideas</a>
+<div class="menu"><a href="#about">About</a><a href="#smartsoft">SmartSoft</a><a href="#services">Services</a><a href="#verticals">Verticals</a><a href="#contact">Let’s talk</a></div>
+</div></nav>
+
+<header class="hero" id="top"><canvas aria-hidden="true"></canvas><div class="wrap"><div>
+<h1>Software That Moves Your Business Forward</h1>
+<p class="lead">ERP, e-commerce, mobile apps and IT services for businesses in Dubai and North Africa. We help you simplify daily work, reach more customers and grow with confidence.</p>
+<div class="actions"><a class="btn" href="#contact">Let’s Discuss Your Project</a><a class="btn ghost" href="#services">Explore Our Services</a></div>
+</div><img class="person" src="assets/images/ai/hero.jpg" alt="Business team in Dubai" data-person></div></header>
+
+<section class="light" id="about"><div class="wrap two"><div><p><b>About us</b></p><h2>New in Dubai. <span style="color:#138F89">20+ years</span> in technology.</h2>
+<p class="lead">Nova Ideas LLC helps businesses in Dubai and North Africa run better with practical, dependable software. We start by understanding how you work, then build around your goals, whether you are launching something new or improving what you already have.</p><br><p class="lead"><b>Local understanding. Global outlook.</b></p></div><img class="person" src="assets/images/ai/about.jpg" alt="Consultants discussing a project" data-person></div></section>
+<section id="smartsoft"><div class="wrap two"><div class="jubilee"><img src="assets/images/jubilee.png" alt="SmartSoft anniversary logo" onerror="this.remove()"><h3>SmartSoft: 25 years, silver jubilee</h3></div><div><h2>Backed by Experience. Driven by Innovation.</h2>
+<p class="lead">We work in collaboration with SmartSoft India Solutions Pvt. Ltd. of Hyderabad, with over 25 years in enterprise software, direct selling technology, ERP and mobile apps. That gives our clients access to an experienced engineering team, backed by a local point of contact in Dubai.</p><br>
+<a class="btn" href="https://smartsoft.in" target="_blank" rel="noopener">Explore SmartSoft</a></div></div></section>
+<section class="mile"><div class="wrap two"><div><div class="big">12M+</div><h2>Mobile App Downloads in India</h2>
+<p>SmartSoft India Solutions Pvt. Ltd. has achieved over 12 million downloads across mobile applications developed for Android and iOS. Through our collaboration with SmartSoft, Nova Ideas brings this proven technology expertise to international markets.</p></div><img src="assets/images/downloads.png" alt="SmartSoft 12 million downloads milestone" onerror="this.remove()"></div></section>
+<section id="services"><div class="wrap">
+<h2>Technology Solutions Designed Around Your Business</h2><p class="lead">Built around the way you work. Choose a single service or combine several into one connected solution.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="light" id="legacy"><div class="wrap">
+<div class="two"><div>
+<h2>Transforming Legacy Systems for the Future</h2><p class="lead">Still relying on old software that is slow, risky to change or hard to connect? We move it to current technology and keep the business logic that works. The result is better performance, stronger security, room to scale and easier connection with new tools.</p>
+</div>
+<div class="switch"><div class="tabs"><button aria-pressed="true" data-v="0">Legacy today</button><button aria-pressed="false" data-v="1">After modernisation</button></div><ul id="compare" aria-live="polite"></ul></div></div>
+<h3 style="margin-top:50px">Our modernisation approach</h3><ol class="flow"><li style="--i:0"><svg viewBox="0 0 222 182" aria-hidden="true"><circle cx="83" cy="97" r="83" fill="#f6b6b4"/><path d="M179 85A80 80 0 1 0 99 165H208" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M206 158l15 7-15 7z" fill="#111"/><text x="99" y="72" text-anchor="middle" font-size="14" text-decoration="underline">STEP</text><text x="99" y="108" text-anchor="middle" font-size="34" font-weight="700">01</text></svg><h4>Assessment</h4><p>We review your application, data and integrations. We identify risks and decide what to keep, rebuild or retire.</p></li><li style="--i:1"><svg viewBox="0 0 222 182" aria-hidden="true"><circle cx="83" cy="97" r="83" fill="#e9cecb"/><path d="M179 85A80 80 0 1 0 99 165H208" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M206 158l15 7-15 7z" fill="#111"/><text x="99" y="72" text-anchor="middle" font-size="14" text-decoration="underline">STEP</text><text x="99" y="108" text-anchor="middle" font-size="34" font-weight="700">02</text></svg><h4>Architecture and Planning</h4><p>We agree a roadmap, design and priorities. You see the phases and expected outcomes before work starts.</p></li><li style="--i:2"><svg viewBox="0 0 222 182" aria-hidden="true"><circle cx="83" cy="97" r="83" fill="#bccbdc"/><path d="M179 85A80 80 0 1 0 99 165H208" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M206 158l15 7-15 7z" fill="#111"/><text x="99" y="72" text-anchor="middle" font-size="14" text-decoration="underline">STEP</text><text x="99" y="108" text-anchor="middle" font-size="34" font-weight="700">03</text></svg><h4>Migration and Development</h4><p>We upgrade in stages to limit disruption. Data is moved and checked carefully at each step.</p></li><li style="--i:3"><svg viewBox="0 0 222 182" aria-hidden="true"><circle cx="83" cy="97" r="83" fill="#8695a7"/><path d="M179 85A80 80 0 1 0 99 165H208" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M206 158l15 7-15 7z" fill="#111"/><text x="99" y="72" text-anchor="middle" font-size="14" text-decoration="underline">STEP</text><text x="99" y="108" text-anchor="middle" font-size="34" font-weight="700">04</text></svg><h4>Ongoing Support</h4><p>We maintain and improve after launch. Your application stays secure and keeps pace with your needs.</p></li></ol></div></section>
+
+
+
+<section id="verticals"><div class="wrap">
+<p><b>Verticals We Serve</b></p>
+<h2>Technology Expertise Across <span style="color:#138F89">Diverse Industries</span></h2>
+<div class="verticals">
+<div><h3>Healthcare</h3><p>Appointments, patient records and billing. Connected workflows help staff spend less time on paperwork and more on patients.</p></div>
+<div><h3>Financial Technology (Fintech)</h3><p>Wallets, payments and secure finance apps. Built with clear transaction trails and careful access control.</p></div>
+<div><h3>Digital Marketplaces</h3><p>Multi-vendor selling, orders and settlements. Vendor onboarding and catalogues are managed from one platform.</p></div>
+<div><h3>Direct Selling</h3><p>Distributors, genealogy, compensation and payouts. Reports give you a clear view of how your network is performing.</p></div>
+<div><h3>IT Infrastructure and Digital Services</h3><p>Hosting, domains, email and IT support. A dependable foundation for the systems your business runs on.</p></div>
+</div></div></section>
+
+
+
+
+
+<section class="light" id="contact"><div class="wrap two">
+<div><h2>Let’s Build Something That Moves Your Business Forward</h2><p class="lead">Tell us your idea or challenge. We will explore the right solution with you. Share a few details and our team will get back to you to discuss the next steps.</p><br>
+<p>Email: info@example.com<br>Phone: +971 4 000 0000<br>Office 000, Sample Tower, Business Bay, Dubai</p></div>
+<form id="form">
+<input name="name" placeholder="Full Name" aria-label="Full Name" required>
+<input name="email" type="email" placeholder="Business Email" aria-label="Business Email" required>
+<input name="phone" type="tel" placeholder="Contact Number" aria-label="Contact Number">
+<select name="service" aria-label="Area of Interest" required></select>
+<textarea name="message" rows="4" placeholder="Tell Us About Your Requirements" aria-label="Tell Us About Your Requirements" required></textarea>
+<button class="btn">Submit Your Enquiry</button><small>This opens your email app to send the message.</small>
+</form></div></section>
+
+<footer><div class="wrap">© Nova Ideas LLC, Dubai.</div></footer>
+
+<script>
+const art='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#e8f1ff"/><g fill="#9cc2f2"><circle cx="150" cy="115" r="40"/><path d="M80 300q0-130 70-130t70 130z"/></g><g fill="#f3cf8e"><circle cx="265" cy="135" r="34"/><path d="M205 300q0-110 60-110t60 110z"/></g></svg>');
+document.querySelectorAll('[data-person]').forEach(i=>{const f=()=>{i.onerror=null;i.src=art};i.onerror=f;if(i.complete&&!i.naturalWidth)f()});
+const S=[
+['Customised ERP Solutions','#2b6cff','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z','Adapted to your processes, with clear visibility across every department. Finance, inventory, HR and sales share the same data, so decisions are quicker.'],
+['E-commerce Solutions','#12a594','M3 4h3l2 11h10l3-8H7M9 20h.1M17 20h.1','Catalogues, customer accounts and order tracking that grow with your sales. Secure payments and delivery coordination keep every order moving.'],
+['Direct Selling Consultancy','#c98a24','M12 4v6M5 18v-5h14v5M12 10v3M10 4h4M3 20h4M17 20h4','Business model and compensation plan design, with the systems to run them. We also advise on distributor management, genealogy and day-to-day operations.'],
+['Mobile Application Development','#8a5cf6','M7 2h10v20H7zM10 19h4','Customer and business apps that are simple to use and ready to scale. We take your idea from screen design through to launch and updates.'],
+['Web Hosting and Infrastructure','#d9577c','M4 4h16v6H4zM4 14h16v6H4zM7 7h.1M7 17h.1','SSL certificates and infrastructure support for secure, steady performance. We handle your website hosting and domains, so you can focus on business.'],
+['Business Email Solutions','#2396c9','M3 5h18v14H3zM3 6l9 7 9-7','Account setup, SMTP integration and delivery support. Your team gets professional addresses on your own domain.']];
+const grid=document.getElementById('cards'),sel=document.querySelector('select');
+const gear='M100 30l12 2 4 20 16 7 18-12 17 17-12 18 7 16 20 4v24l-20 4-7 16 12 18-17 17-18-12-16 7-4 20H88l-4-20-16-7-18 12-17-17 12-18-7-16-20-4v-24l20-4 7-16-12-18 17-17 18 12 16-7 4-20zM100 92a22 22 0 1 0 .1 0';
+const X=[
+['Finance, inventory, HR and sales together in one platform.','Unified Operations',gear],
+['Online stores with secure payments, orders and delivery.','Digital Commerce','M20 50h30l22 90h80l22-65H65M85 176h1M148 176h1'],
+['Compensation plans, genealogy and distributor networks.','Network Growth','M100 45v1M45 150v1M155 150v1M100 45L45 150h110z'],
+['Apps for Android and iOS.','Android & iOS','M65 25h70q14 0 14 14v122q0 14-14 14H65q-14 0-14-14V39q0-14 14-14zM90 148h20'],
+['Hosting, domains and SSL for a dependable presence.','Reliable Hosting','M40 40h120v40H40zM40 122h120v40H40z'],
+['Professional, secure and organised business email.','Secure Email','M25 50h150v105H25zM30 58l70 55 70-55']];
+S.forEach(([t,c,d,x],i)=>{
+const [short,tag,shape]=X[i];
+grid.insertAdjacentHTML('beforeend',`<article class="card"><div class="top"><h3>${t}</h3><p>${short}</p><svg class="art" viewBox="0 0 200 200" aria-hidden="true"><path d="${shape}"/></svg><span class="tag">${tag}</span><button class="go" aria-expanded="false" aria-label="More about ${t}">→</button></div><div class="more"><div><p>${x}</p></div></div></article>`);
+sel.add(new Option(t))});
+sel.add(new Option('Legacy Modernisation'));sel.add(new Option('Area of Interest',''),0);sel.selectedIndex=0;
+grid.onclick=e=>{const c=e.target.closest('.card');if(c)c.querySelector('.go').setAttribute('aria-expanded',c.classList.toggle('on'))};
+const V=[['Slow as users and data grow','Hard and risky to change','Ageing security','Difficult to connect with new tools'],['Tuned for faster performance','Modular and ready to scale','Stronger data security and access control','APIs for mobile, payments and analytics']];
+const show=i=>{compare.innerHTML=V[i].map(t=>`<li>${t}</li>`).join('');document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==i))};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(+b.dataset.v));show(0);
+form.onsubmit=e=>{e.preventDefault();const body=[...new FormData(form)].map(([k,v])=>k+': '+v).join('\n');location.href='mailto:info@example.com?subject=Website enquiry&body='+encodeURIComponent(body)};
+
+const cv=document.querySelector('canvas'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H;
+const size=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;if(still)draw(0)};
+function draw(t){g.clearRect(0,0,W,H);
+for(let r=0;r<26;r++){g.fillStyle=r%7?'#2f7de1':'#e9a23b';
+for(let c=0;c<70;c++){const z=r/26,x=(c/69-.5)*W*(.7+z*1.3)+W*.55,y=H*.52+z*H*.48+Math.sin(c*.22+t/1400+r*.3)*34*(z+.3)+Math.cos(r*.45+t/1900)*18;
+g.globalAlpha=.1+z*.4;g.fillRect(x,y,1+z*2.2,1+z*2.2)}}
+g.globalAlpha=1;if(!still)requestAnimationFrame(draw)}
+addEventListener('resize',size);size();if(!still)draw(0);
+
+const box=document.querySelector('.verticals'),
+names=['healthcare','fintech','marketplaces','direct-selling','it-infrastructure'],
+icons=['M75 30h50v45h45v50h-45v45H75v-45H30V75h45z','M30 60h140v105H30zM30 60l110-30v30M130 100h40v30h-40z','M30 80l15-45h110l15 45zM45 80v85h110V80M85 165v-50h30v50','M100 45v1M45 155v1M155 155v1M100 45L45 155h110z','M40 40h120v50H40zM40 110h120v50H40zM65 65h1M65 135h1'];
+const cards=[...box.children].map((d,i)=>{const c=document.createElement('article');c.className='vc';
+d.className='txt';
+d.insertAdjacentHTML('beforeend',`<button aria-label="Read more about ${d.querySelector('h3').textContent}">Read More <i>→</i></button>`);
+c.append(d);
+c.insertAdjacentHTML('beforeend',`<div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="${icons[i]}"/></svg><img src="assets/images/verticals/${names[i]}.jpg" alt="" onerror="this.remove()"></div>`);
+box.append(c);return c});
+let n=0,hover=false;
+const go=k=>{n=k%cards.length;cards.forEach((c,i)=>{c.classList.toggle('on',i===n);c.querySelector('button').setAttribute('aria-expanded',i===n)})};
+cards.forEach((c,i)=>{c.onclick=()=>go(i);c.onmouseenter=()=>go(i)});
+box.onmouseenter=()=>hover=true;box.onmouseleave=()=>hover=false;
+box.onfocusin=()=>hover=true;box.onfocusout=()=>hover=false;
+go(0);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!hover)go(n+1)},4000);
+</script>
+</body></html>
